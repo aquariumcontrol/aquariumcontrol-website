@@ -230,6 +230,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Logic ---
+            // [impl->SW_REQ__website__heating_control_and_stats]
             const loadData = async () => {
                 loading.value = true;
                 try {
@@ -270,6 +271,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // [impl->SW_REQ__website__heating_control_and_stats]
             const saveSettings = async () => {
                 try {
                     await api('update_heating_set_vals', 'POST', {
@@ -373,6 +375,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             const formatDate = (d) => moment(d).format('YYYY-MM-DD');
 
             // --- Validators ---
+            // [impl->SW_REQ__website__heating_control_and_stats]
             const validateOff = () => {
                 if (settings.value.offTemp < settings.value.onTemp + minGap) {
                     settings.value.offTemp = parseFloat((settings.value.onTemp + minGap).toFixed(1));

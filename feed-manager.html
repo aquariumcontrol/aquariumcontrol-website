@@ -318,6 +318,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // [impl->SW_REQ__website__feed_profile_and_schedule_management]
             const loadData = async () => {
                 loading.value = true;
                 try {
@@ -347,6 +348,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 } catch(e) {}
             };
 
+            // [impl->SW_REQ__website__feed_profile_and_schedule_management]
             const executeProfile = async (p) => {
                 try {
                     await api(`execute_feed_profile&profileId=${p.profileId}`, 'GET');
@@ -391,6 +393,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 showScheduleModal.value = true;
             };
 
+            // [impl->SW_REQ__website__feed_profile_and_schedule_management]
             const confirmSchedule = async () => {
                 try {
                     await api('create_feed_schedule_entry', 'POST', {
@@ -442,6 +445,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 });
             };
 
+            // [impl->SW_REQ__website__feed_profile_and_schedule_management]
             const saveProfile = async () => {
                 try {
                     const p = currentProfile.value;

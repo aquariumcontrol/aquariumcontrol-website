@@ -367,6 +367,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             const rawChartData = ref([]); // Holds the array from the PHP script
             
             // --- CORE FUNCTION: WRAPPED FETCH FOR AUTH ---
+            // [impl->SW_REQ__website__auth_session_handling]
             const doFetch = async (url, options = {}) => {
                 const headers = {
                     ...options.headers,
@@ -402,6 +403,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- LOGIN METHOD ---
+            // [impl->SW_REQ__website__auth_session_handling]
             const login = async () => {
                 loginError.value = '';
                 const user = inputUsername.value.trim();
@@ -453,6 +455,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
             
             // --- DATA FETCHERS ---
+            // [impl->SW_REQ__website__live_dashboard_and_charts]
             const fetchOverviewData = async () => {
                 if (!credentials.value) return; // Skip if not authorized yet
                 try {
@@ -465,6 +468,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
  
+            // [impl->SW_REQ__website__live_dashboard_and_charts]
             const fetchTimeData = async () => {
                 if (!credentials.value) return; // Skip if not authorized yet
                 try {

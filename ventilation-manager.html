@@ -197,6 +197,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Logic ---
+            // [impl->SW_REQ__website__ventilation_control]
             const loadData = async () => {
                 loading.value = true;
                 try {
@@ -213,6 +214,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // [impl->SW_REQ__website__ventilation_control]
             const saveSettings = async () => {
                 try {
                     await api('update_ventilation_set_vals', 'POST', {
@@ -225,6 +227,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Validation / Constraints ---
+            // [impl->SW_REQ__website__ventilation_control]
             const validateOff = () => {
                 // Ensure Off is not too high
                 if (settings.value.offTemp > settings.value.onTemp - minGap) {

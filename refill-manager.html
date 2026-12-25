@@ -144,6 +144,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Logic ---
+            // [impl->SW_REQ__website__refill_monitoring_and_control]
             const loadState = async () => {
                 try {
                     // API returns { refillControlState: "..." }
@@ -161,6 +162,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // [impl->SW_REQ__website__refill_monitoring_and_control]
             const sendCommand = async (cmd) => {
                 error.value = '';
                 success.value = '';

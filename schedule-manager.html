@@ -219,6 +219,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Logic ---
+            // [impl->SW_REQ__website__actuator_schedule_configuration]
             const loadData = async () => {
                 loading.value = true;
                 try {
@@ -239,6 +240,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // [impl->SW_REQ__website__actuator_schedule_configuration]
             const saveSettings = async () => {
                 try {
                     // API requires specific flat JSON keys
@@ -267,6 +269,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             };
 
             // --- Interaction ---
+            // [impl->SW_REQ__website__actuator_schedule_configuration]
             const updateStart = (type, val) => {
                 const v = parseInt(val);
                 const config = schedules.value[type];
