@@ -1,31 +1,42 @@
 =====================================
-Web Frontend Manual Verification Plan
+Web Frontend Verification & Test Plan
 =====================================
+
+Component Test Plan for :need:`MOD__website` (``aquariumcontrol-website``). For
+the system-wide verification strategy, see :doc:`/system/test_plan`.
+
+Scope & Test Levels
+===================
 
 Because ``aquariumcontrol-website`` is a zero-build static Vue 3 thin client
 whose backend logic and authorization are verified automatically by the Hurl
-suite in ``aquariumcontrol-api``, UI verification combines:
+suite in :doc:`/_components/api/verification`, UI verification combines two
+levels covering all 9 frontend requirements (:doc:`requirements/index`):
 
-1. **Automated Static Website-to-API Contract Check** — executed via
-   ``make check-website-api`` (or ``scripts/check_website_api_contract.py`` in
-   ``aquariumcontrol-doc``), confirming that every ``api.php?action=...``
-   invoked in ``aquariumcontrol-website/*.html`` exists in
+#. **Automated Static Website-to-API Contract Check** — verifies that every
+   ``api.php?action=...`` invoked across all 8 HTML pages exists in
    ``aquariumcontrol-api/api.php``.
-2. **Manual Browser Smoke-Test Checklist** — lightweight manual test cases
+#. **Manual Browser Smoke-Test Checklist** — lightweight manual test cases
    (``TC__website_manual__*``) executed in a browser against a local Docker/API
    instance or Raspberry Pi after UI changes.
 
-Automated Website-to-API Contract Check
----------------------------------------
+Test Methodologies & Tools
+==========================
 
-Because the web frontend communicates exclusively with ``api.php`` over
-:need:`INT__rest_api`, ``aquariumcontrol-doc`` includes a zero-dependency static
-contract check (``scripts/check_website_api_contract.py``) that scans every
-``api(...)`` and ``api.php?action=...`` call across
-``aquariumcontrol-website/*.html`` and verifies that each referenced action
-exists as a registered ``case`` in ``aquariumcontrol-api/api.php``.
+* **Static Contract Verification (CI-Enforced):** Zero-dependency Python
+  script ``scripts/check_website_api_contract.py`` (in ``aquariumcontrol-doc``)
+  scans every ``api(...)`` and ``api.php?action=...`` call across
+  ``aquariumcontrol-website/*.html`` and matches it against registered
+  ``case`` labels in ``aquariumcontrol-api/api.php``.
+* **Interactive Browser Smoke Testing:** Exercising authentication, 401
+  re-prompts, Chart.js rendering, client-side hysteresis guards, and CRUD flows
+  using browser DevTools against a live API instance.
 
-Run the contract check via ``Makefile`` from ``aquariumcontrol-doc``:
+Test Environment & Execution
+============================
+
+Run the static Website-to-API contract check via ``Makefile`` from
+``aquariumcontrol-doc``:
 
 .. code-block:: bash
 
@@ -40,13 +51,23 @@ Or invoke the Python script directly (with optional path overrides):
        --website-dir ../aquariumcontrol-website \
        --api-dir ../aquariumcontrol-api
 
-The check exits with status ``0`` when all referenced actions match ``api.php``,
-or fails with the exact HTML filename, line number, and unknown action name if
-the frontend and API drift out of sync. It also runs automatically during
-``make html``, ``make strict``, and GitHub Actions CI.
+For interactive browser smoke testing, serve the static HTML pages alongside
+either the local Docker API container (:doc:`/_components/api/verification`) or
+the Raspberry Pi Apache instance and walk through the manual checklist below.
 
-Manual Browser Smoke-Test Checklist
------------------------------------
+Quality Gates & Known Limitations
+=================================
+
+* **CI gate:** ``make check-website-api`` runs automatically during
+  ``make html``, ``make strict``, and GitHub Actions CI, exiting non-zero with
+  the exact HTML filename, line number, and unknown action name on drift.
+* **Known limitations:** Automated headless browser UI tests (e.g., Playwright
+  or Cypress) are intentionally omitted to preserve the zero-build,
+  zero-Node-dependency architecture of ``aquariumcontrol-website``; visual and
+  DOM behavior is verified via the manual checklist below.
+
+Traceable Test Cases
+====================
 
 .. test_case:: Manual Smoke Test — Login Modal, Storage & 401 Re-Prompt
    :id: TC__website_manual__auth_session_handling
