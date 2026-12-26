@@ -15,6 +15,39 @@ suite in ``aquariumcontrol-api``, UI verification combines:
    (``TC__website_manual__*``) executed in a browser against a local Docker/API
    instance or Raspberry Pi after UI changes.
 
+Automated Website-to-API Contract Check
+---------------------------------------
+
+Because the web frontend communicates exclusively with ``api.php`` over
+:need:`INT__rest_api`, ``aquariumcontrol-doc`` includes a zero-dependency static
+contract check (``scripts/check_website_api_contract.py``) that scans every
+``api(...)`` and ``api.php?action=...`` call across
+``aquariumcontrol-website/*.html`` and verifies that each referenced action
+exists as a registered ``case`` in ``aquariumcontrol-api/api.php``.
+
+Run the contract check via ``Makefile`` from ``aquariumcontrol-doc``:
+
+.. code-block:: bash
+
+   cd aquariumcontrol-doc
+   make check-website-api
+
+Or invoke the Python script directly (with optional path overrides):
+
+.. code-block:: bash
+
+   python3 scripts/check_website_api_contract.py \
+       --website-dir ../aquariumcontrol-website \
+       --api-dir ../aquariumcontrol-api
+
+The check exits with status ``0`` when all referenced actions match ``api.php``,
+or fails with the exact HTML filename, line number, and unknown action name if
+the frontend and API drift out of sync. It also runs automatically during
+``make html``, ``make strict``, and GitHub Actions CI.
+
+Manual Browser Smoke-Test Checklist
+-----------------------------------
+
 .. test_case:: Manual Smoke Test — Login Modal, Storage & 401 Re-Prompt
    :id: TC__website_manual__auth_session_handling
    :repo: aquariumcontrol-website
