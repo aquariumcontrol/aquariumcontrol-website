@@ -1,6 +1,6 @@
-==================================
-aquariumcontrol-website Components
-==================================
+==================
+Website Components
+==================
 
 Software module (``sw_mod`` / ``MOD__``) and per-page component inventory
 (``comp`` / ``COMP__``) for ``aquariumcontrol-website``.

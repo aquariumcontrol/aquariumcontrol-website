@@ -1,6 +1,6 @@
-============================
-aquariumcontrol-website Docs
-============================
+=======
+Website
+=======
 
 Component-level documentation, software requirements (``sw_req``), auto-extracted
 JavaScript implementation traces (``code_impl``), and manual smoke-test
