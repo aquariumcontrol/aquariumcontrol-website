@@ -62,7 +62,7 @@ Vue 3 pages under :need:`MOD__website`.
    ``load_*_log`` endpoint for the user-selected trailing period (``24h`` or
    ``7d``), and render formatted tabular records.
 
-.. sw_req:: View and Update Balling Dosing Volumes
+.. sw_req:: View, Update, and Execute Balling Dosing Profiles
    :id: SW_REQ__website__balling_configuration
    :reqtype: Functional
    :safety: none
@@ -70,14 +70,15 @@ Vue 3 pages under :need:`MOD__website`.
    :status: valid
    :repo: aquariumcontrol-website
    :satisfied_by: COMP__website__balling
-   :derived_from: SYS_REQ__api__expose_telemetry_and_config
+   :derived_from: SYS_REQ__api__expose_telemetry_and_config, SYS_REQ__mineral__execute_manual_dosing
    :verification_method: demonstration
    :tags: needs_impl
    :version: 1
 
    ``balling-manager.html`` shall load all Balling pump setpoints via
-   ``load_balling_set_vals`` and allow the operator to edit and persist
-   individual pump dosing volumes via ``POST update_balling_set_vals``.
+   ``load_balling_set_vals``, allow the operator to edit and persist individual
+   pump dosing volumes via ``POST update_balling_set_vals``, and trigger
+   immediate manual dosing for a pump via ``execute_balling_profile``.
 
 .. sw_req:: Manage Feed Profiles, Execution, and Feed Schedule
    :id: SW_REQ__website__feed_profile_and_schedule_management

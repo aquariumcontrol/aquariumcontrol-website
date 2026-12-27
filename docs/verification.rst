@@ -116,7 +116,7 @@ Traceable Test Cases
    switch between ``24h`` and ``7d`` periods, and confirm formatted rows load
    correctly for each domain.
 
-.. test_case:: Manual Smoke Test — Balling Dosing Volume Editor
+.. test_case:: Manual Smoke Test — Balling Dosing Editor & Execution
    :id: TC__website_manual__balling_configuration
    :repo: aquariumcontrol-website
    :test_level: manual
@@ -128,7 +128,9 @@ Traceable Test Cases
    :version: 1
 
    Open ``balling-manager.html``, modify a pump's dosing volume, save, reload
-   the page, and confirm the updated value persisted in MariaDB.
+   the page to confirm the updated value persisted in MariaDB, and click
+   **Execute Now** to verify ``execute_balling_profile`` dispatches manual
+   dosing for the selected pump.
 
 .. test_case:: Manual Smoke Test — Feed Profiles, Execution & Schedule
    :id: TC__website_manual__feed_profile_and_schedule_management

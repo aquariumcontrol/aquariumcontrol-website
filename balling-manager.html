@@ -56,10 +56,14 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
         input[type=number] { padding: 8px; border: 1px solid #ccc; border-radius: 5px; width: 80px; text-align: center; font-size: 1.1rem; font-weight: bold; color: var(--primary); }
         .unit { font-weight: bold; color: #888; }
 
-        /* Save Button */
+        /* Action Buttons */
+        .btn-group { display: flex; flex-direction: column; gap: 10px; }
         .btn-save { width: 100%; padding: 10px; border: none; border-radius: 5px; background-color: var(--primary); color: white; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
         .btn-save:hover { background-color: #133a9e; }
         .btn-save.saved { background-color: var(--success); cursor: default; }
+        .btn-execute { width: 100%; padding: 10px; border: 1px solid var(--primary); border-radius: 5px; background-color: white; color: var(--primary); font-size: 1rem; cursor: pointer; transition: background 0.3s, color 0.3s; }
+        .btn-execute:hover { background-color: #eef2fc; }
+        .btn-execute.executed { background-color: var(--success); border-color: var(--success); color: white; cursor: default; }
 
         /* Animation for success */
         .fade-enter-active, .fade-leave-active { transition: opacity 0.5s; }
@@ -104,12 +108,21 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                     </div>
                 </div>
 
-                <button 
-                    class="btn-save" 
-                    :class="{ 'saved': successId === pump.pumpId }"
-                    @click="updatePump(pump)">
-                    {{ successId === pump.pumpId ? 'Saved ✓' : 'Update Volume' }}
-                </button>
+                <div class="btn-group">
+                    <button 
+                        class="btn-save" 
+                        :class="{ 'saved': successId === pump.pumpId }"
+                        @click="updatePump(pump)">
+                        {{ successId === pump.pumpId ? 'Saved ✓' : 'Update Volume' }}
+                    </button>
+
+                    <button 
+                        class="btn-execute" 
+                        :class="{ 'executed': executedId === pump.pumpId }"
+                        @click="executePump(pump)">
+                        {{ executedId === pump.pumpId ? 'Executed ✓' : 'Execute Now' }}
+                    </button>
+                </div>
 
             </div>
         </div>
@@ -129,6 +142,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             const loading = ref(true);
             const error = ref('');
             const successId = ref(null);
+            const executedId = ref(null);
             const credentials = ref(localStorage.getItem('aquarium_auth') || '');
 
             // --- API Helper ---
@@ -197,6 +211,18 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }
             };
 
+            // --- Execute Balling Profile ---
+            // [impl->SW_REQ__website__balling_configuration]
+            const executePump = async (pump) => {
+                try {
+                    await api(`execute_balling_profile&pumpId=${pump.pumpId}`, 'GET');
+                    executedId.value = pump.pumpId;
+                    setTimeout(() => { executedId.value = null; }, 2000);
+                } catch (e) {
+                    // Error is already set by api function
+                }
+            };
+
             onMounted(() => {
                 if (!credentials.value) window.location.href = 'index.html';
                 loadData();
@@ -207,7 +233,9 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 loading,
                 error,
                 successId,
-                updatePump
+                executedId,
+                updatePump,
+                executePump
             };
         }
     }).mount('#app');
