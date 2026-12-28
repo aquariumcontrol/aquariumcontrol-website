@@ -60,7 +60,8 @@ Vue 3 pages under :need:`MOD__website`.
    ``logs.html`` shall select the log domain via the ``type`` query parameter
    (``refill``, ``feed``, or ``balling``), fetch the corresponding
    ``load_*_log`` endpoint for the user-selected trailing period (``24h`` or
-   ``7d``), and render formatted tabular records.
+   ``7d``), and render formatted tabular records including an **Aborted**
+   column visualizing ``false`` as ``no`` and ``true`` as ``yes``.
 
 .. sw_req:: View, Update, and Execute Balling Dosing Profiles
    :id: SW_REQ__website__balling_configuration

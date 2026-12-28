@@ -148,7 +148,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                         { label: 'Timestamp', key: 'timestamp', type: 'date' },
                         { label: 'Duration (sec)', key: 'duration' },
                         { label: 'Volume (L)', key: 'volume', type: 'number' },
-                        { label: 'Error Code', key: 'errorCode' }
+                        { label: 'Error Code', key: 'errorCode' },
+                        { label: 'Aborted', key: 'aborted', type: 'boolean' }
                     ]
                 },
                 feed: {
@@ -162,7 +163,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                         { label: 'Timestamp', key: 'timestamp', type: 'date' },
                         { label: 'On Time (sec)', key: 'feederOnTime' },
                         { label: 'Profile Name', key: 'profileName' },
-                        { label: 'Profile ID', key: 'profileId' }
+                        { label: 'Profile ID', key: 'profileId' },
+                        { label: 'Aborted', key: 'aborted', type: 'boolean' }
                     ]
                 },
                 balling: {
@@ -178,7 +180,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                         { label: 'Timestamp', key: 'timestamp', type: 'date' },
                         { label: 'Pump ID', key: 'pumpId' },
                         { label: 'Label', key: 'label' },
-                        { label: 'Volume (ml)', key: 'dosingVolume', type: 'number' }
+                        { label: 'Volume (ml)', key: 'dosingVolume', type: 'number' },
+                        { label: 'Aborted', key: 'aborted', type: 'boolean' }
                     ]
                 }
             };
@@ -233,10 +236,11 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 return groups;
             });
 
-            // --- HELPERS (Unchanged) ---
+            // --- HELPERS ---
             const formatCell = (val, type) => {
                 if (type === 'date') return moment(val).format('YYYY-MM-DD HH:mm:ss');
                 if (type === 'number') return parseFloat(val);
+                if (type === 'boolean') return (val === true || val === 1 || val === '1') ? 'yes' : 'no';
                 return val;
             };
 

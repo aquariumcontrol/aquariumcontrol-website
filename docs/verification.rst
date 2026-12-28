@@ -114,7 +114,8 @@ Traceable Test Cases
 
    Open ``logs.html?type=refill``, ``?type=feed``, and ``?type=balling``,
    switch between ``24h`` and ``7d`` periods, and confirm formatted rows load
-   correctly for each domain.
+   correctly for each domain, including the **Aborted** column rendered as
+   ``no`` for ``false`` and ``yes`` for ``true``.
 
 .. test_case:: Manual Smoke Test — Balling Dosing Editor & Execution
    :id: TC__website_manual__balling_configuration
