@@ -64,12 +64,19 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
  
         .status-card {
             background: white;
+            border: 3px solid transparent;
+            box-sizing: border-box;
             border-radius: 15px;
             padding: 20px;
             text-align: center;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
+            transition: transform 0.2s, border-color 0.2s;
         }
+
+        .status-card.status-border-green { border-color: #22c55e; }
+        .status-card.status-border-yellow { border-color: #eab308; }
+        .status-card.status-border-red { border-color: #ef4444; }
+        .status-card.status-border-blue { border-color: #0ea5e9; }
  
         .status-card:hover { transform: translateY(-5px); }
  
@@ -228,17 +235,17 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 <h4>{{ overview.conductivity }} <small style="font-size:0.5em">mS/cm</small></h4>
                 <span>Conductivity</span>
             </div>
-            <div class="status-card">
+            <div class="status-card" :class="levelBorderClass">
                 <img src="images/5109802.png" onerror="this.style.display='none'">
                 <h4>{{ overview.tankLevelSwitchPosition }}</h4>
                 <span>Level</span>
             </div>
-            <div class="status-card">
+            <div class="status-card" :class="heatingBorderClass">
                 <img src="images/748967.png" onerror="this.style.display='none'">
                 <h4>{{ overview.heatingStatus }}</h4>
                 <span>Heating</span>
             </div>
-            <div class="status-card">
+            <div class="status-card" :class="ventilationBorderClass">
                 <img src="images/9602773.png" onerror="this.style.display='none'">
                 <h4>{{ overview.surfaceVentilationStatus }}</h4>
                 <span>Ventilation</span>
@@ -347,7 +354,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 </div>
  
 <script>
-    const { createApp, ref, onMounted } = Vue;
+    const { createApp, ref, computed, onMounted } = Vue;
  
     createApp({
         setup() {
@@ -363,6 +370,23 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
             const overview = ref({
                 temp: '--', ph: '--', conduc: '--', level: '--', heating: '--', ventilation: '--'
             });
+
+            const normalizeStatus = (val) => String(val ?? '').trim().toUpperCase();
+
+            const levelBorderClass = computed(() => {
+                const level = normalizeStatus(overview.value.tankLevelSwitchPosition);
+                if (level === 'HIGH') return 'status-border-green';
+                if (level === 'LOW') return 'status-border-yellow';
+                return '';
+            });
+
+            const heatingBorderClass = computed(() =>
+                normalizeStatus(overview.value.heatingStatus) === 'ON' ? 'status-border-red' : ''
+            );
+
+            const ventilationBorderClass = computed(() =>
+                normalizeStatus(overview.value.surfaceVentilationStatus) === 'ON' ? 'status-border-blue' : ''
+            );
            
             const rawChartData = ref([]); // Holds the array from the PHP script
             
@@ -642,7 +666,8 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
             return {
                 // State for the main app
-                overview, rawChartData, 
+                overview, rawChartData,
+                levelBorderClass, heatingBorderClass, ventilationBorderClass,
                 // State and methods for the auth dialog
                 showAuthDialog, inputUsername, inputPassword, login, loginError
             }; 

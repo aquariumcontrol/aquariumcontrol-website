@@ -40,9 +40,11 @@ Vue 3 pages under :need:`MOD__website`.
    Once authenticated, ``index.html`` shall poll
    ``api.php?action=load_overview_signals`` every 10 seconds to update the six
    live status tiles (water temperature, pH, conductivity, tank level, heating,
-   and ventilation), fetch ``api.php?action=load_time_data``, and render four
-   24-hour Chart.js line charts (temperature, pH, conductivity, and ambient
-   conditions).
+   and ventilation) with status-colored tile borders (green when tank level is
+   ``HIGH``, yellow when tank level is ``LOW``, red when heating is ``ON``, and
+   blue when ventilation is ``ON``), fetch ``api.php?action=load_time_data``,
+   and render four 24-hour Chart.js line charts (temperature, pH, conductivity,
+   and ambient conditions).
 
 .. sw_req:: Display Filtered Historical Event Logs
    :id: SW_REQ__website__event_log_viewer
