@@ -496,32 +496,40 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 }));
             };
  
+            // Track chart instances so re-renders cleanly replace previous charts
+            const chartInstances = {};
+
             // --- CHART RENDERING (UPDATED CONFIGURATION) ---
             const renderCharts = (data) => {
-                // Common options for all charts to ensure consistent X-axis
-                const commonOptions = {
+                // Build fresh options per chart (preserves tooltip callback functions)
+                const getOptions = (yAxesConfig) => ({
                     animation: { duration: 0 },
                     maintainAspectRatio: false,
                     scales: {
                         xAxes: [{
                             type: 'time',
-                            distribution: 'linear', 
+                            distribution: 'linear',
                             time: {
                                 // Define how the tooltip displays the time
                                 tooltipFormat: 'll HH:mm:ss',
                                 displayFormats: {
+                                    second: 'HH:mm:ss',
                                     minute: 'HH:mm',
-                                    hour: 'HH:mm'
+                                    hour: 'HH:mm',
+                                    day: 'MMM D HH:mm'
                                 }
                             },
                             ticks: {
-                                source: 'auto', 
+                                source: 'auto',
                                 autoSkip: true,
-                                autoSkipPadding: 20,
+                                autoSkipPadding: 15,
+                                minRotation: 45,
                                 maxRotation: 45,
-                                maxTicksLimit: 12
+                                maxTicksLimit: 12,
+                                padding: 6
                             }
-                        }]
+                        }],
+                        yAxes: yAxesConfig
                     },
                     tooltips: {
                         intersect: false,
@@ -530,17 +538,20 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                             label: (tooltipItem, myData) => (myData.datasets[tooltipItem.datasetIndex].label || '') + ': ' + parseFloat(tooltipItem.value).toFixed(2)
                         }
                     }
-                };
+                });
 
-                // Helper to merge specific Y-axis config with common options
-                const getOptions = (yAxesConfig) => {
-                    const opts = JSON.parse(JSON.stringify(commonOptions)); // Deep copy
-                    opts.scales.yAxes = yAxesConfig;
-                    return opts;
+                const createOrReplaceChart = (canvasId, config) => {
+                    if (chartInstances[canvasId]) {
+                        chartInstances[canvasId].destroy();
+                    }
+                    chartInstances[canvasId] = new Chart(
+                        document.getElementById(canvasId).getContext('2d'),
+                        config
+                    );
                 };
 
                 // 1. Temperature Chart
-                new Chart(document.getElementById('TempChart').getContext('2d'), {
+                createOrReplaceChart('TempChart', {
                     type: 'line',
                     data: {
                         datasets: [
@@ -558,7 +569,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 });
  
                 // 2. pH Chart
-                new Chart(document.getElementById('pHChart').getContext('2d'), {
+                createOrReplaceChart('pHChart', {
                     type: 'line',
                     data: {
                         datasets: [
@@ -570,7 +581,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 });
  
                 // 3. Conductivity Chart
-                new Chart(document.getElementById('ConducChart').getContext('2d'), {
+                createOrReplaceChart('ConducChart', {
                     type: 'line',
                     data: {
                         datasets: [
@@ -586,7 +597,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
                 });
  
                 // 4. Ambient Chart
-                new Chart(document.getElementById('AmbientChart').getContext('2d'), {
+                createOrReplaceChart('AmbientChart', {
                     type: 'line',
                     data: {
                         datasets: [
